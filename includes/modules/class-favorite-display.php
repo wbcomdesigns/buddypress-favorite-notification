@@ -687,6 +687,13 @@ class BPFN_Module_Favorite_Display {
 			/* translators: %s: Number of likes. */
 			? sprintf( _n( '%s Like', '%s Likes', $count, 'buddypress-favorite-notification' ), number_format_i18n( $count ) )
 			: number_format_i18n( $count );
+
+		// When the words are on screen they are the name, so voice control can
+		// say what it sees ("click 2 Likes", WCAG 2.5.3). With an icon the
+		// visible text is the bare number, which the label already starts with.
+		if ( '' === $icon ) {
+			$label = $visible;
+		}
 		$inner = $icon . '<span class="bpfn-favorite-count">' . esc_html( $visible ) . '</span>';
 
 		// 'counter' is display-only. Only 'modal' is interactive, so only

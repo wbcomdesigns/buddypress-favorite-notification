@@ -43,7 +43,7 @@ $bpfn_mode_help = array(
 <div class="bpfn-card">
 	<div class="bpfn-card__head">
 		<p class="bpfn-card__title"><?php esc_html_e( 'Activity Stream Display', 'buddypress-favorite-notification' ); ?></p>
-		<p class="bpfn-card__desc"><?php esc_html_e( 'Choose how the list of members who favorited an activity appears under each post.', 'buddypress-favorite-notification' ); ?></p>
+		<p class="bpfn-card__desc"><?php esc_html_e( 'Choose how the list of members who liked an activity appears under each post.', 'buddypress-favorite-notification' ); ?></p>
 	</div>
 	<div class="bpfn-card__body">
 			<table class="form-table">
@@ -124,7 +124,7 @@ $bpfn_mode_help = array(
 <div class="bpfn-card">
 	<div class="bpfn-card__head">
 		<p class="bpfn-card__title"><?php esc_html_e( 'Real-time Popups', 'buddypress-favorite-notification' ); ?></p>
-		<p class="bpfn-card__desc"><?php esc_html_e( 'Tell members the moment their activity is favorited, without a page refresh.', 'buddypress-favorite-notification' ); ?></p>
+		<p class="bpfn-card__desc"><?php esc_html_e( 'Tell members the moment their activity is liked, without a page refresh.', 'buddypress-favorite-notification' ); ?></p>
 	</div>
 	<div class="bpfn-card__body">
 			<table class="form-table">
@@ -135,7 +135,7 @@ $bpfn_mode_help = array(
 					<td>
 						<label>
 							<input type="checkbox" name="bpfn_realtime_enabled" id="bpfn_realtime_enabled" value="yes" <?php checked( $bpfn_realtime_on ); ?> />
-							<?php esc_html_e( 'Show members a popup when their activity is favorited, without a page refresh', 'buddypress-favorite-notification' ); ?>
+							<?php esc_html_e( 'Show members a popup when their activity is liked, without a page refresh', 'buddypress-favorite-notification' ); ?>
 						</label>
 						<p class="description"><?php esc_html_e( 'While a page is open, each logged-in member\'s browser checks the server at the interval below. Members can still turn popups off in their own settings.', 'buddypress-favorite-notification' ); ?></p>
 					</td>

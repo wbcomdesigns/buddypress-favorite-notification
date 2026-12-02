@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: BuddyPress Favorite Notification 2.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/buddypress-"
 "favorite-notification\n"
-"POT-Creation-Date: 2026-11-18T10:15:52+00:00\n"
+"POT-Creation-Date: 2026-12-02T08:00:24+00:00\n"
 "PO-Revision-Date: 2026-07-16T11:32:19+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -41,7 +41,7 @@ msgid "Wbcom Designs<admin@wbcomdesigns.com>"
 msgstr "Wbcom Designs<admin@wbcomdesigns.com>"
 
 #. translators: 1: Plugin name, 2: BuddyPress.
-#: bp-favorite-notification.php:224
+#: bp-favorite-notification.php:233
 #, php-format
 msgid ""
 "%1$s is inactive because it requires %2$s 12.0 or later to be installed and "
@@ -285,11 +285,8 @@ msgstr "Anzeige im Aktivitäts-Stream"
 
 #: includes/admin/views/display.php:46
 msgid ""
-"Choose how the list of members who favorited an activity appears under each "
-"post."
-msgstr ""
-"Wähle, wie die Liste der Mitglieder, die eine Aktivität als Favorit markiert "
-"haben, unter jedem Beitrag erscheint."
+"Choose how the list of members who liked an activity appears under each post."
+msgstr "Wähle, wie die Liste der Mitglieder, denen eine Aktivität gefällt, unter jedem Beitrag erscheint."
 
 #: includes/admin/views/display.php:52
 msgid "Display Mode"
@@ -330,7 +327,7 @@ msgstr "John, Mary und 2 weitere"
 #. translators: %s: Number of likes.
 #: includes/admin/views/display.php:110
 #: includes/modules/class-favorite-display.php:688
-#: includes/modules/class-favorite-display.php:837
+#: includes/modules/class-favorite-display.php:844
 #, php-format
 msgid "%s Like"
 msgid_plural "%s Likes"
@@ -349,17 +346,13 @@ msgstr "Echtzeit-Popups"
 
 #: includes/admin/views/display.php:127
 msgid ""
-"Tell members the moment their activity is favorited, without a page refresh."
-msgstr ""
-"Informiere Mitglieder sofort, wenn ihre Aktivität als Favorit markiert wird, "
-"ohne die Seite neu zu laden."
+"Tell members the moment their activity is liked, without a page refresh."
+msgstr "Informiere Mitglieder sofort, wenn jemandem ihre Aktivität gefällt, ohne die Seite neu zu laden."
 
 #: includes/admin/views/display.php:138
 msgid ""
-"Show members a popup when their activity is favorited, without a page refresh"
-msgstr ""
-"Mitgliedern ein Popup zeigen, wenn ihre Aktivität als Favorit markiert wird, "
-"ohne die Seite neu zu laden"
+"Show members a popup when their activity is liked, without a page refresh"
+msgstr "Mitgliedern ein Popup zeigen, wenn jemandem ihre Aktivität gefällt, ohne die Seite neu zu laden"
 
 #: includes/admin/views/display.php:140
 msgid ""
@@ -441,12 +434,9 @@ msgstr "Besuche wbcomdesigns.com für weitere Plugins und Themes →"
 
 #: includes/admin/views/layout.php:28
 msgid ""
-"Notify members when their activity is favorited, with email, real-time, and "
-"a \"X and N others liked this\" display."
-msgstr ""
-"Benachrichtige Mitglieder, wenn ihre Aktivität als Favorit markiert wird, "
-"per E-Mail, in Echtzeit und mit einer \"X und N andere haben das als Favorit "
-"markiert\"-Anzeige."
+"Notify members when their activity is liked, with email, real-time, and a "
+"\"X and N others liked this\" display."
+msgstr "Benachrichtige Mitglieder, wenn jemandem ihre Aktivität gefällt, per E-Mail, in Echtzeit und mit einer \"X und N anderen gefällt das\"-Anzeige."
 
 #: includes/admin/views/layout.php:57
 msgid "Plugin"
@@ -1055,17 +1045,17 @@ msgid_plural "%s people liked this"
 msgstr[0] "%s Person gefällt das"
 msgstr[1] "%s Personen gefällt das"
 
-#: includes/modules/class-favorite-display.php:756
-#: includes/modules/class-favorite-display.php:975
+#: includes/modules/class-favorite-display.php:763
+#: includes/modules/class-favorite-display.php:982
 msgid "Invalid activity ID"
 msgstr "Ungültige Aktivitäts-ID"
 
-#: includes/modules/class-favorite-display.php:854
+#: includes/modules/class-favorite-display.php:861
 msgid "Load more"
 msgstr "Mehr laden"
 
 #. translators: %s: Number of additional users who favorited.
-#: includes/modules/class-favorite-display.php:863
+#: includes/modules/class-favorite-display.php:870
 #, php-format
 msgid "+%s more"
 msgid_plural "+%s more"
@@ -1223,6 +1213,35 @@ msgstr "Aktiviere Web-Benachrichtigungen für %s"
 #, php-format
 msgid "Enable real-time notifications for %s"
 msgstr "Aktiviere Echtzeit-Benachrichtigungen für %s"
+
+#~ msgid ""
+#~ "Choose how the list of members who favorited an activity appears under "
+#~ "each post."
+#~ msgstr ""
+#~ "Wähle, wie die Liste der Mitglieder, die eine Aktivität als Favorit "
+#~ "markiert haben, unter jedem Beitrag erscheint."
+
+#~ msgid ""
+#~ "Tell members the moment their activity is favorited, without a page "
+#~ "refresh."
+#~ msgstr ""
+#~ "Informiere Mitglieder sofort, wenn ihre Aktivität als Favorit markiert "
+#~ "wird, ohne die Seite neu zu laden."
+
+#~ msgid ""
+#~ "Show members a popup when their activity is favorited, without a page "
+#~ "refresh"
+#~ msgstr ""
+#~ "Mitgliedern ein Popup zeigen, wenn ihre Aktivität als Favorit markiert "
+#~ "wird, ohne die Seite neu zu laden"
+
+#~ msgid ""
+#~ "Notify members when their activity is favorited, with email, real-time, "
+#~ "and a \"X and N others liked this\" display."
+#~ msgstr ""
+#~ "Benachrichtige Mitglieder, wenn ihre Aktivität als Favorit markiert wird, "
+#~ "per E-Mail, in Echtzeit und mit einer \"X und N andere haben das als "
+#~ "Favorit markiert\"-Anzeige."
 
 #~ msgid ""
 #~ "The icon shown in the \"liked by\" line under each activity. Until you "
