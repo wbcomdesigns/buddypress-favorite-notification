@@ -20,7 +20,7 @@ The text depends on the activity type and how many members favourited the same i
 - Several favourites of the same activity: "{N} people liked your activity".
 - Several favourites of the same comment: "{N} people liked your comment".
 
-The notification links to the favourited activity. Opening it marks the notification read, because the link carries the notification id as an `rid` parameter that BuddyPress core uses to clear the entry.
+The notification links to the favourited activity. When several members like the same post, the bell groups them into one entry such as "7 people liked your activity". Opening that entry marks every like in the group read, so the bell clears in one click.
 
 ## Grouping
 

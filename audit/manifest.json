@@ -832,8 +832,12 @@
         "line": 96
       },
       {
+        "name": "bpfn_mark_notification_group_read",
+        "line": 130
+      },
+      {
         "name": "bpfn_mark_notifications_read",
-        "line": 126
+        "line": 164
       },
       {
         "name": "bpfn_get_notifications",

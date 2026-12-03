@@ -118,6 +118,44 @@ function bpfn_delete_notifications( $args = array() ) {
 }
 
 /**
+ * Mark a like notification read together with the rest of its bell group.
+ *
+ * The bell groups rows by component_action ("7 people liked your activity"),
+ * so opening or dismissing one row clears every unread row in that group.
+ *
+ * @param int $user_id         Recipient.
+ * @param int $notification_id Any row of the group.
+ * @return bool True when the group was found and updated.
+ */
+function bpfn_mark_notification_group_read( $user_id, $notification_id ) {
+	if ( ! $user_id || ! $notification_id || ! bp_is_active( 'notifications' ) ) {
+		return false;
+	}
+
+	$found = BP_Notifications_Notification::get(
+		array(
+			'id'             => (int) $notification_id,
+			'user_id'        => (int) $user_id,
+			'component_name' => 'favorite_notifier',
+			'is_new'         => null,
+		)
+	);
+	if ( empty( $found ) ) {
+		return false;
+	}
+
+	return false !== BP_Notifications_Notification::update(
+		array( 'is_new' => 0 ),
+		array(
+			'user_id'          => (int) $user_id,
+			'component_name'   => 'favorite_notifier',
+			'component_action' => $found[0]->component_action,
+			'is_new'           => 1,
+		)
+	);
+}
+
+/**
  * Mark notifications as read.
  *
  * @param array $args Arguments for marking.

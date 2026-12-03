@@ -33,6 +33,8 @@ class BPFN_Module_Notifications {
 	public function __construct() {
 		add_action( 'bp_activity_add_user_favorite', array( $this, 'add_favorite_notification' ), 10, 2 );
 		add_action( 'bp_activity_remove_user_favorite', array( $this, 'remove_favorite_notification' ), 10, 2 );
+		// BuddyPress marks only the `rid` row read; clear the rest of its group too.
+		add_action( 'bp_activity_screen_single_activity_permalink', array( $this, 'mark_group_read_on_open' ), 20 );
 	}
 
 	/**
@@ -77,6 +79,17 @@ class BPFN_Module_Notifications {
 	 */
 	public static function get_type_for_action( $component_action ) {
 		return 0 === strpos( (string) $component_action, 'fav_comment_notify' ) ? 'activity_comment' : 'activity_post';
+	}
+
+	/**
+	 * Opening a like notification's link marks its whole group read.
+	 */
+	public function mark_group_read_on_open() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only id; ownership checked in the helper.
+		$rid = isset( $_GET['rid'] ) ? absint( $_GET['rid'] ) : 0;
+		if ( $rid && is_user_logged_in() ) {
+			bpfn_mark_notification_group_read( bp_loggedin_user_id(), $rid );
+		}
 	}
 
 	/**

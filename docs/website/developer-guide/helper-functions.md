@@ -30,6 +30,7 @@ The plugin exposes a procedural API in `includes/functions/`. All functions are 
 | `bpfn_add_notification( $args )` | int or false | Add a favourite-component notification. |
 | `bpfn_delete_notifications( $args )` | bool | Delete matching notifications. |
 | `bpfn_mark_notifications_read( $args )` | bool | Mark matching notifications read. |
+| `bpfn_mark_notification_group_read( $user_id, $notification_id )` | bool | Mark a like notification and the rest of its bell group read. Returns false when the notification does not belong to `$user_id`. |
 | `bpfn_get_notifications( $user_id = 0, $args = array() )` | array | Formatted notifications for a member. |
 | `bpfn_get_notification_count( $user_id, $args = array() )` | int | Count of new favourite notifications. |
 | `bpfn_format_notification_data( $notification )` | array or false | Formatted data for one notification object. |
