@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-18T10:15:52+00:00\n"
+"POT-Creation-Date: 2026-12-02T08:00:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: buddypress-favorite-notification\n"
@@ -36,7 +36,7 @@ msgid "Wbcom Designs<admin@wbcomdesigns.com>"
 msgstr ""
 
 #. translators: 1: Plugin name, 2: BuddyPress.
-#: bp-favorite-notification.php:224
+#: bp-favorite-notification.php:233
 #, php-format
 msgid "%1$s is inactive because it requires %2$s 12.0 or later to be installed and active."
 msgstr ""
@@ -220,7 +220,7 @@ msgid "Activity Stream Display"
 msgstr ""
 
 #: includes/admin/views/display.php:46
-msgid "Choose how the list of members who favorited an activity appears under each post."
+msgid "Choose how the list of members who liked an activity appears under each post."
 msgstr ""
 
 #: includes/admin/views/display.php:52
@@ -250,7 +250,7 @@ msgstr ""
 #. translators: %s: Number of likes.
 #: includes/admin/views/display.php:110
 #: includes/modules/class-favorite-display.php:688
-#: includes/modules/class-favorite-display.php:837
+#: includes/modules/class-favorite-display.php:844
 #, php-format
 msgid "%s Like"
 msgid_plural "%s Likes"
@@ -267,11 +267,11 @@ msgid "Real-time Popups"
 msgstr ""
 
 #: includes/admin/views/display.php:127
-msgid "Tell members the moment their activity is favorited, without a page refresh."
+msgid "Tell members the moment their activity is liked, without a page refresh."
 msgstr ""
 
 #: includes/admin/views/display.php:138
-msgid "Show members a popup when their activity is favorited, without a page refresh"
+msgid "Show members a popup when their activity is liked, without a page refresh"
 msgstr ""
 
 #: includes/admin/views/display.php:140
@@ -341,7 +341,7 @@ msgid "Visit wbcomdesigns.com for more plugins and themes →"
 msgstr ""
 
 #: includes/admin/views/layout.php:28
-msgid "Notify members when their activity is favorited, with email, real-time, and a \"X and N others liked this\" display."
+msgid "Notify members when their activity is liked, with email, real-time, and a \"X and N others liked this\" display."
 msgstr ""
 
 #: includes/admin/views/layout.php:57
@@ -879,17 +879,17 @@ msgid_plural "%s people liked this"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/modules/class-favorite-display.php:756
-#: includes/modules/class-favorite-display.php:975
+#: includes/modules/class-favorite-display.php:763
+#: includes/modules/class-favorite-display.php:982
 msgid "Invalid activity ID"
 msgstr ""
 
-#: includes/modules/class-favorite-display.php:854
+#: includes/modules/class-favorite-display.php:861
 msgid "Load more"
 msgstr ""
 
 #. translators: %s: Number of additional users who favorited.
-#: includes/modules/class-favorite-display.php:863
+#: includes/modules/class-favorite-display.php:870
 #, php-format
 msgid "+%s more"
 msgid_plural "+%s more"

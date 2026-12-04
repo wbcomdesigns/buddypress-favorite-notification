@@ -30,6 +30,7 @@ The plugin exposes a procedural API in `includes/functions/`. All functions are 
 | `bpfn_add_notification( $args )` | int or false | Add a favourite-component notification. |
 | `bpfn_delete_notifications( $args )` | bool | Delete matching notifications. |
 | `bpfn_mark_notifications_read( $args )` | bool | Mark matching notifications read. |
+| `bpfn_mark_notification_group_read( $user_id, $notification_id )` | bool | Mark a like notification and the rest of its bell group read. Returns false when the notification does not belong to `$user_id`. |
 | `bpfn_get_notifications( $user_id = 0, $args = array() )` | array | Formatted notifications for a member. |
 | `bpfn_get_notification_count( $user_id, $args = array() )` | int | Count of new favourite notifications. |
 | `bpfn_format_notification_data( $notification )` | array or false | Formatted data for one notification object. |
@@ -40,6 +41,15 @@ The plugin exposes a procedural API in `includes/functions/`. All functions are 
 | Function | Returns | Notes |
 | --- | --- | --- |
 | `bpfn_clear_old_notifications( $days = 30 )` | array | Delete read favourite notifications older than `$days`. Returns `count`, `remaining`, `days`, or an `error` key on failure. Only read notifications are removed. |
+
+## Dates
+
+Times are stored in UTC and shown through one formatter.
+
+| Function | Returns | Notes |
+| --- | --- | --- |
+| `bpfn_date_label( $utc, $fallback = '', $format = null, $user_id = 0 )` | string | Format a stored UTC time (a `Y-m-d H:i:s` string or a Unix timestamp) in the display timezone. Returns `$fallback` for an empty or invalid value. |
+| `bpfn_display_timezone( $user_id = 0 )` | DateTimeZone | The display timezone, through the `bpfn_display_timezone` filter. |
 
 ## Template output
 

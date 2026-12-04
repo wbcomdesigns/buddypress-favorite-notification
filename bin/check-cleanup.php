@@ -23,7 +23,11 @@ bpfn_check_eq( 60, BPFN_Module_Admin::get_retention_days( '60' ), 'string from P
 $table = $bp->notifications->table_name;
 $wpdb->query( 'START TRANSACTION' );
 $ids = array();
-foreach ( array( 'keep' => 29.9, 'drop' => 30.25 ) as $label => $age ) {
+$ages = array(
+	'keep' => 29.9,
+	'drop' => 30.25,
+);
+foreach ( $ages as $label => $age ) {
 	$wpdb->insert(
 		$table,
 		array(

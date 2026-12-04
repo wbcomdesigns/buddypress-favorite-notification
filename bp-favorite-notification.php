@@ -3,7 +3,7 @@
  * Plugin Name: BuddyPress Favorite Notification
  * Plugin URI: http://www.wbcomdesigns.com/
  * Description: Adds notification for the activity Favorite for the activity user.
- * Version: 2.2.1
+ * Version: 2.2.2
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Requires Plugins: buddypress
@@ -29,7 +29,7 @@ if ( defined( 'BP_FAVORITE_NOTIFICATION_LOADED' ) ) {
 define( 'BP_FAVORITE_NOTIFICATION_LOADED', __FILE__ );
 
 // Plugin constants.
-define( 'BPFN_VERSION', '2.2.1' );
+define( 'BPFN_VERSION', '2.2.2' );
 define( 'BPFN_PLUGIN_FILE', __FILE__ );
 define( 'BPFN_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'BPFN_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
@@ -38,6 +38,7 @@ define( 'BPFN_ASSETS_URL', BPFN_PLUGIN_URL . 'assets/' );
 define( 'BPFN_INCLUDES_PATH', BPFN_PLUGIN_PATH . 'includes/' );
 define( 'BPFN_TEMPLATES_PATH', BPFN_PLUGIN_PATH . 'templates/' );
 
+// phpcs:disable Universal.Files.SeparateFunctionsFromOO -- Bootstrap file: the textdomain loader and the bpfn() accessor sit beside the main class on purpose.
 if ( ! function_exists( 'bpfn_load_textdomain' ) ) {
 	/**
 	 * Load the plugin text domain for translation.
@@ -231,8 +232,8 @@ if ( ! class_exists( 'BP_Favorite_Notification' ) ) {
 				printf(
 					/* translators: 1: Plugin name, 2: BuddyPress. */
 					esc_html__( '%1$s is inactive because it requires %2$s 12.0 or later to be installed and active.', 'buddypress-favorite-notification' ),
-					'<strong>' . 'BuddyPress Favorite Notification' . '</strong>',
-					'<strong>' . 'BuddyPress' . '</strong>'
+					'<strong>BuddyPress Favorite Notification</strong>',
+					'<strong>BuddyPress</strong>'
 				);
 				?>
 				</p>

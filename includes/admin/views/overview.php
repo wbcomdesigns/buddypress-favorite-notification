@@ -274,7 +274,7 @@ if ( ! empty( $bpfn_user_ids ) ) {
 								// favorited_at is GMT; strtotime() reads it as UTC because WordPress runs PHP in UTC.
 								$bpfn_fav_ts = strtotime( $bpfn_activity->favorited_at );
 								?>
-								<time datetime="<?php echo esc_attr( gmdate( 'c', $bpfn_fav_ts ) ); ?>"><?php echo esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $bpfn_fav_ts ) ); ?></time>
+								<time datetime="<?php echo esc_attr( gmdate( 'c', $bpfn_fav_ts ) ); ?>"><?php echo esc_html( bpfn_date_label( $bpfn_fav_ts ) ); ?></time>
 								<br><small>
 								<?php
 								echo esc_html(

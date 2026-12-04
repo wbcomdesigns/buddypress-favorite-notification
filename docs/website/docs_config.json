@@ -136,6 +136,11 @@
       "description": "What changed in each release, newest first.",
       "pages": [
         {
+          "slug": "whats-new-in-2-2-2",
+          "title": "What's New in 2.2.2",
+          "file": "whats-new/whats-new-in-2-2-2.md"
+        },
+        {
           "slug": "whats-new-in-2-2-1",
           "title": "What's New in 2.2.1",
           "file": "whats-new/whats-new-in-2-2-1.md"

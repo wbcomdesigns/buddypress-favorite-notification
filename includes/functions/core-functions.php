@@ -15,6 +15,49 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * The one timezone every time is shown in (Wbcom time standard).
+ *
+ * @param int $user_id Member the time is shown to; 0 for the current visitor.
+ * @return DateTimeZone
+ */
+function bpfn_display_timezone( $user_id = 0 ) {
+	/**
+	 * Filters the timezone times are shown in, e.g. to use the member's own.
+	 *
+	 * @since 2.2.2
+	 *
+	 * @param DateTimeZone $timezone Site timezone.
+	 * @param int          $user_id  Member the time is shown to.
+	 */
+	return apply_filters( 'bpfn_display_timezone', wp_timezone(), (int) $user_id );
+}
+
+/**
+ * The one formatter for every time shown. Stored times are UTC.
+ *
+ * @param string|int|null $utc      UTC 'Y-m-d H:i:s' string (a naive string is read as UTC) or Unix timestamp.
+ * @param string          $fallback Returned for an empty, zero or unparseable value.
+ * @param string|null     $format   PHP date format; defaults to the site date and time formats.
+ * @param int             $user_id  Member the time is shown to.
+ * @return string
+ */
+function bpfn_date_label( $utc, $fallback = '', $format = null, $user_id = 0 ) {
+	if ( is_numeric( $utc ) ) {
+		$timestamp = (int) $utc;
+	} elseif ( is_string( $utc ) && '' !== $utc && 0 !== strpos( $utc, '0000-00-00' ) ) {
+		$date      = date_create_immutable( $utc, new DateTimeZone( 'UTC' ) );
+		$timestamp = $date ? $date->getTimestamp() : 0;
+	} else {
+		$timestamp = 0;
+	}
+	if ( $timestamp <= 0 ) {
+		return $fallback;
+	}
+	$format = $format ? $format : get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+	return (string) wp_date( $format, $timestamp, bpfn_display_timezone( $user_id ) ); // time-ok: the helper itself.
+}
+
+/**
  * User-meta keys BuddyPress writes for our email rows and unsubscribe links,
  * keyed by preference type.
  *

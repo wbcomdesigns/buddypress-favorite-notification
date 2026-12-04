@@ -682,15 +682,22 @@
       "args_count": 1,
       "where": "includes/modules/class-favorite-display.php::default_icon (2.2.1: 'thumb' on Reign / BuddyX / BuddyX Pro, otherwise 'star'; sites that upgraded without a saved icon are pinned to 'heart' by maybe_upgrade)",
       "consumed_by": []
+    },
+    {
+      "name": "bpfn_display_timezone",
+      "type": "filter",
+      "args_count": 2,
+      "where": "includes/functions/core-functions.php::bpfn_display_timezone (2.2.2: timezone for bpfn_date_label(); default wp_timezone())",
+      "consumed_by": []
     }
   ],
   "hooks_fired_count": {
-    "distinct": 39,
+    "distinct": 40,
     "actions": 16,
-    "filters": 23,
-    "call_sites": 39,
+    "filters": 24,
+    "call_sites": 40,
     "method": "Multiline-aware scan of do_action|apply_filters with a literal 'bpfn_*' first argument across all non-vendor PHP (includes/, templates/, bp-favorite-notification.php).",
-    "note": "This supersedes both the 2026-06-05 manifest's list and any 'over 20 hooks' / '38 hooks' claim. Hooks REMOVED since the 2026-06-05 manifest (no longer fired anywhere): bpfn_admin_init_settings, bpfn_sanitize_options, bpfn_after_notification_item, bpfn_notification_template, bpfn_use_enhanced_template, bpfn_is_feature_enabled. Hooks ADDED since: bpfn_admin_tabs, bpfn_dashboard_stats_ttl, bpfn_default_user_settings, bpfn_activity_type_map, bpfn_notification_icons, bpfn_who_favorited_limit. Targeted delta 2026-07-29 (2.1.0 display-mode work) ADDED: bpfn_display_modes, bpfn_favorite_icons, bpfn_favorite_display_format, bpfn_favorite_icon_html, bpfn_favorite_display_html, bpfn_favorites_modal_per_page. bpfn_who_favorited_limit changed meaning: default 0 (no ceiling) instead of 50, now bounding a paginated list. Run /wp-plugin-onboard --refresh at release for a full rescan. Delta 2026-10-08 (2.2.0) REMOVED: bpfn_email_templates, bpfn_email_template_key, bpfn_email_template_path, bpfn_email_data, bpfn_email_subject, bpfn_email_message, bpfn_email_headers, bpfn_email_from_name, bpfn_email_from_email, bpfn_email_social_links, bpfn_after_send_email, bpfn_log_event, bpfn_enable_logging (plus stale entries already gone: bpfn_diagnostics, bpfn_notification_stats, bpfn_user_comments_count, bpfn_user_comment_favorites_count). ADDED: bpfn_email_tokens. Delta 2026-11-17 (2.2.1) ADDED: bpfn_default_favorite_icon. Third-party hooks applied here (not counted): bp_core_template_plugin (class-settings.php), wbcom_hub_wrapper_helper_slugs (admin/views/hub.php)."
+    "note": "This supersedes both the 2026-06-05 manifest's list and any 'over 20 hooks' / '38 hooks' claim. Hooks REMOVED since the 2026-06-05 manifest (no longer fired anywhere): bpfn_admin_init_settings, bpfn_sanitize_options, bpfn_after_notification_item, bpfn_notification_template, bpfn_use_enhanced_template, bpfn_is_feature_enabled. Hooks ADDED since: bpfn_admin_tabs, bpfn_dashboard_stats_ttl, bpfn_default_user_settings, bpfn_activity_type_map, bpfn_notification_icons, bpfn_who_favorited_limit. Targeted delta 2026-07-29 (2.1.0 display-mode work) ADDED: bpfn_display_modes, bpfn_favorite_icons, bpfn_favorite_display_format, bpfn_favorite_icon_html, bpfn_favorite_display_html, bpfn_favorites_modal_per_page. bpfn_who_favorited_limit changed meaning: default 0 (no ceiling) instead of 50, now bounding a paginated list. Run /wp-plugin-onboard --refresh at release for a full rescan. Delta 2026-10-08 (2.2.0) REMOVED: bpfn_email_templates, bpfn_email_template_key, bpfn_email_template_path, bpfn_email_data, bpfn_email_subject, bpfn_email_message, bpfn_email_headers, bpfn_email_from_name, bpfn_email_from_email, bpfn_email_social_links, bpfn_after_send_email, bpfn_log_event, bpfn_enable_logging (plus stale entries already gone: bpfn_diagnostics, bpfn_notification_stats, bpfn_user_comments_count, bpfn_user_comment_favorites_count). ADDED: bpfn_email_tokens. Delta 2026-11-17 (2.2.1) ADDED: bpfn_default_favorite_icon. Third-party hooks applied here (not counted): bp_core_template_plugin (class-settings.php), wbcom_hub_wrapper_helper_slugs (admin/views/hub.php). Delta 2026-12-04 (2.2.2) ADDED: bpfn_display_timezone (time standard helpers bpfn_display_timezone() + bpfn_date_label() in core-functions.php)."
   },
   "hooks_consumed_external": {
     "buddypress": [
@@ -832,8 +839,12 @@
         "line": 96
       },
       {
+        "name": "bpfn_mark_notification_group_read",
+        "line": 130
+      },
+      {
         "name": "bpfn_mark_notifications_read",
-        "line": 126
+        "line": 164
       },
       {
         "name": "bpfn_get_notifications",

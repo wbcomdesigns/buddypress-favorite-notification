@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: BuddyPress Favorite Notification 2.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/buddypress-"
 "favorite-notification\n"
-"POT-Creation-Date: 2026-11-18T10:15:52+00:00\n"
+"POT-Creation-Date: 2026-12-02T08:00:24+00:00\n"
 "PO-Revision-Date: 2026-07-16T11:32:19+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -41,7 +41,7 @@ msgid "Wbcom Designs<admin@wbcomdesigns.com>"
 msgstr "Wbcom Designs<admin@wbcomdesigns.com>"
 
 #. translators: 1: Plugin name, 2: BuddyPress.
-#: bp-favorite-notification.php:224
+#: bp-favorite-notification.php:233
 #, php-format
 msgid ""
 "%1$s is inactive because it requires %2$s 12.0 or later to be installed and "
@@ -283,11 +283,8 @@ msgstr "Exibição no fluxo de atividades"
 
 #: includes/admin/views/display.php:46
 msgid ""
-"Choose how the list of members who favorited an activity appears under each "
-"post."
-msgstr ""
-"Escolha como a lista de membros que favoritaram uma atividade aparece abaixo "
-"de cada publicação."
+"Choose how the list of members who liked an activity appears under each post."
+msgstr "Escolha como a lista de membros que curtiram uma atividade aparece abaixo de cada publicação."
 
 #: includes/admin/views/display.php:52
 msgid "Display Mode"
@@ -328,7 +325,7 @@ msgstr "John, Mary e mais 2"
 #. translators: %s: Number of likes.
 #: includes/admin/views/display.php:110
 #: includes/modules/class-favorite-display.php:688
-#: includes/modules/class-favorite-display.php:837
+#: includes/modules/class-favorite-display.php:844
 #, php-format
 msgid "%s Like"
 msgid_plural "%s Likes"
@@ -347,17 +344,13 @@ msgstr "Pop-ups em tempo real"
 
 #: includes/admin/views/display.php:127
 msgid ""
-"Tell members the moment their activity is favorited, without a page refresh."
-msgstr ""
-"Avise os membros no momento em que a atividade deles for favoritada, sem "
-"recarregar a página."
+"Tell members the moment their activity is liked, without a page refresh."
+msgstr "Avise os membros no momento em que a atividade deles for curtida, sem recarregar a página."
 
 #: includes/admin/views/display.php:138
 msgid ""
-"Show members a popup when their activity is favorited, without a page refresh"
-msgstr ""
-"Mostrar aos membros um pop-up quando a atividade deles for favoritada, sem "
-"recarregar a página"
+"Show members a popup when their activity is liked, without a page refresh"
+msgstr "Mostrar aos membros um pop-up quando a atividade deles for curtida, sem recarregar a página"
 
 #: includes/admin/views/display.php:140
 msgid ""
@@ -438,11 +431,9 @@ msgstr "Visite wbcomdesigns.com para mais plugins e temas →"
 
 #: includes/admin/views/layout.php:28
 msgid ""
-"Notify members when their activity is favorited, with email, real-time, and "
-"a \"X and N others liked this\" display."
-msgstr ""
-"Notifique os membros quando sua atividade for favoritada, com email, tempo "
-"real e um display \"X e N outras pessoas curtiram isso\"."
+"Notify members when their activity is liked, with email, real-time, and a "
+"\"X and N others liked this\" display."
+msgstr "Notifique os membros quando sua atividade for curtida, com email, tempo real e um display \"X e N outras pessoas curtiram isso\"."
 
 #: includes/admin/views/layout.php:57
 msgid "Plugin"
@@ -1047,17 +1038,17 @@ msgid_plural "%s people liked this"
 msgstr[0] "%s pessoa curtiu"
 msgstr[1] "%s pessoas curtiram"
 
-#: includes/modules/class-favorite-display.php:756
-#: includes/modules/class-favorite-display.php:975
+#: includes/modules/class-favorite-display.php:763
+#: includes/modules/class-favorite-display.php:982
 msgid "Invalid activity ID"
 msgstr "ID de atividade inválida"
 
-#: includes/modules/class-favorite-display.php:854
+#: includes/modules/class-favorite-display.php:861
 msgid "Load more"
 msgstr "Carregar mais"
 
 #. translators: %s: Number of additional users who favorited.
-#: includes/modules/class-favorite-display.php:863
+#: includes/modules/class-favorite-display.php:870
 #, php-format
 msgid "+%s more"
 msgid_plural "+%s more"
@@ -1215,6 +1206,34 @@ msgstr "Ativar notificações web para %s"
 #, php-format
 msgid "Enable real-time notifications for %s"
 msgstr "Ativar notificações em tempo real para %s"
+
+#~ msgid ""
+#~ "Choose how the list of members who favorited an activity appears under "
+#~ "each post."
+#~ msgstr ""
+#~ "Escolha como a lista de membros que favoritaram uma atividade aparece "
+#~ "abaixo de cada publicação."
+
+#~ msgid ""
+#~ "Tell members the moment their activity is favorited, without a page "
+#~ "refresh."
+#~ msgstr ""
+#~ "Avise os membros no momento em que a atividade deles for favoritada, sem "
+#~ "recarregar a página."
+
+#~ msgid ""
+#~ "Show members a popup when their activity is favorited, without a page "
+#~ "refresh"
+#~ msgstr ""
+#~ "Mostrar aos membros um pop-up quando a atividade deles for favoritada, "
+#~ "sem recarregar a página"
+
+#~ msgid ""
+#~ "Notify members when their activity is favorited, with email, real-time, "
+#~ "and a \"X and N others liked this\" display."
+#~ msgstr ""
+#~ "Notifique os membros quando sua atividade for favoritada, com email, "
+#~ "tempo real e um display \"X e N outras pessoas curtiram isso\"."
 
 #~ msgid ""
 #~ "The icon shown in the \"liked by\" line under each activity. Until you "

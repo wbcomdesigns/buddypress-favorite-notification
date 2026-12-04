@@ -3,3 +3,6 @@
 .contract-audit-baseline.json
 .wbcom-i18n.json
 phpstan-baseline.neon
+audit
+bin
+node_modules

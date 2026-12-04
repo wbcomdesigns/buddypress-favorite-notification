@@ -134,15 +134,8 @@ class BPFN_Module_Realtime {
 			wp_send_json_error( array( 'message' => esc_html__( 'Notification not found', 'buddypress-favorite-notification' ) ) );
 		}
 
-		// Not bp_notifications_mark_notification(): it checks bp_displayed_user_id(),
-		// which is 0 in admin-ajax, so it always failed. Ownership is in the WHERE.
-		$success = BP_Notifications_Notification::update(
-			array( 'is_new' => 0 ),
-			array(
-				'id'      => $notification_id,
-				'user_id' => get_current_user_id(),
-			)
-		);
+		// Dismissing a toast clears every unread like in its bell group.
+		$success = bpfn_mark_notification_group_read( get_current_user_id(), $notification_id );
 
 		if ( $success ) {
 			wp_send_json_success(
@@ -192,8 +185,9 @@ class BPFN_Module_Realtime {
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Realtime query.
 		$query = $wpdb->prepare(
+			// One row per bell group (its newest), with the group's new-like count, newest 5 groups.
 			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name from BP.
-			"SELECT * FROM {$bp->notifications->table_name} WHERE user_id = %d AND component_name = %s AND date_notified > %s AND is_new = 1 ORDER BY date_notified DESC LIMIT 5",
+			"SELECT n.*, g.total_items FROM {$bp->notifications->table_name} n INNER JOIN ( SELECT MAX(id) AS id, COUNT(*) AS total_items, MAX(date_notified) AS latest FROM {$bp->notifications->table_name} WHERE user_id = %d AND component_name = %s AND date_notified > %s AND is_new = 1 GROUP BY component_action ORDER BY latest DESC LIMIT 5 ) g ON g.id = n.id ORDER BY g.latest DESC",
 			$user_id,
 			$bp->favorite_notifier->id,
 			$date_query
@@ -240,7 +234,7 @@ class BPFN_Module_Realtime {
 			$notification->component_action,
 			$notification->item_id,
 			$notification->secondary_item_id,
-			1,
+			(int) $notification->total_items,
 			'array',
 			(int) $notification->id // Adds `rid`, so opening the activity marks it read.
 		);

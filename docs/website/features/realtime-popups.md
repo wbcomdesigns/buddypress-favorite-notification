@@ -23,7 +23,7 @@ There is no other transport. If Heartbeat is blocked, popups do not appear.
 
 ## What a popup shows
 
-Each popup carries the notification text, a relative timestamp ("5 mins ago"), and a link to the activity. Popups appear at the bottom-right of the screen, at most two at a time (one on phones), and auto-dismiss after five seconds. A member can also dismiss a popup manually, which marks that notification read through the `bpfn_dismiss_notification` action.
+Each popup carries the notification text, a relative timestamp ("5 mins ago"), and a link to the activity. Popups appear at the bottom-right of the screen, at most two at a time (one on phones), and auto-dismiss after five seconds. Likes on the same post share one popup, for example "7 people liked your activity". A member can also dismiss a popup manually, which marks every like in that group read through the `bpfn_dismiss_notification` action.
 
 ## Per-member control
 
