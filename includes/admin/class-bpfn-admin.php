@@ -329,16 +329,13 @@ class BPFN_Admin {
 				);
 				?>
 			</p>
-			<script>
-			jQuery( document ).on( 'click', '[data-dismissible="bpfn-migration-notice"] .notice-dismiss', function () {
-				jQuery.post( ajaxurl, {
-					action: 'bpfn_dismiss_migration_notice',
-					nonce: '<?php echo esc_js( wp_create_nonce( 'bpfn-dismiss-notice' ) ); ?>'
-				} );
-			} );
-			</script>
 		</div>
 		<?php
+		wp_print_inline_script_tag(
+			"jQuery( document ).on( 'click', '[data-dismissible=\"bpfn-migration-notice\"] .notice-dismiss', function () {\n" .
+			"\tjQuery.post( ajaxurl, { action: 'bpfn_dismiss_migration_notice', nonce: " . wp_json_encode( wp_create_nonce( 'bpfn-dismiss-notice' ) ) . ' } );' . "\n" .
+			'} );'
+		);
 	}
 
 	/**

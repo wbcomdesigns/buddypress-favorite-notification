@@ -42,6 +42,15 @@ The plugin exposes a procedural API in `includes/functions/`. All functions are 
 | --- | --- | --- |
 | `bpfn_clear_old_notifications( $days = 30 )` | array | Delete read favourite notifications older than `$days`. Returns `count`, `remaining`, `days`, or an `error` key on failure. Only read notifications are removed. |
 
+## Dates
+
+Times are stored in UTC and shown through one formatter.
+
+| Function | Returns | Notes |
+| --- | --- | --- |
+| `bpfn_date_label( $utc, $fallback = '', $format = null, $user_id = 0 )` | string | Format a stored UTC time (a `Y-m-d H:i:s` string or a Unix timestamp) in the display timezone. Returns `$fallback` for an empty or invalid value. |
+| `bpfn_display_timezone( $user_id = 0 )` | DateTimeZone | The display timezone, through the `bpfn_display_timezone` filter. |
+
 ## Template output
 
 | Function | Notes |

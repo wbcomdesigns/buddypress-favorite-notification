@@ -379,7 +379,7 @@ class BPFN_Module_Admin {
 			$result = bpfn_clear_old_notifications( self::get_retention_days() );
 
 			// A failed run is recorded as a failure, never as "deleted 0, 0 remaining".
-			$record = array( 'date' => current_time( 'mysql' ) );
+			$record = array( 'date_gmt' => current_time( 'mysql', true ) );
 			if ( ! empty( $result['error'] ) ) {
 				$record['error'] = $result['error'];
 			} else {

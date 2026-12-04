@@ -7,7 +7,7 @@ Requires PHP: 8.1
 Tested with BuddyPress: 14.5.2
 Requires BuddyPress: 12.0
 Requires Plugins: buddypress
-Stable tag: 2.2.1
+Stable tag: 2.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: buddypress-favorite-notification
@@ -224,6 +224,15 @@ No. The plugin does not collect, store, or share personal data outside your Word
 6. Overview tab - favorite statistics, recent favorites, and trending activities.
 
 == Changelog ==
+
+= 2.2.2 - December 2026 =
+
+* Fix      - Opening or dismissing a grouped like notification now marks every notification in that group as read, so the bell count drops to match.
+* Fix      - With No icon, the liked-by count is named by the words on screen, so voice-control users can say "2 Likes" to open the list.
+* Fix      - The plugin's admin screens now say "liked" everywhere, matching the wording members see.
+* Fix      - The last and next automatic cleanup times on the Tools tab, and the dates in the recent likes list, are shown in the site's timezone.
+* Dev      - New filter `bpfn_display_timezone` sets the timezone the plugin's dates are shown in.
+* Compat   - The download now installs into the same bp-favorite-notification folder as WordPress.org, and a second copy in another folder is skipped instead of stopping the site with an error.
 
 = 2.2.1 - November 2026 =
 

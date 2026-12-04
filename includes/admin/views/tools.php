@@ -24,9 +24,14 @@ $bpfn_auto_enabled = BPFN_Module_Admin::is_auto_cleanup_enabled();
 $bpfn_cleanup_days = BPFN_Module_Admin::get_retention_days();
 $bpfn_last_cleanup = get_option( 'bpfn_last_auto_cleanup', array() );
 $bpfn_next_cleanup = wp_next_scheduled( 'bpfn_auto_cleanup_notifications' );
-$bpfn_date_format  = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
-// Stored as site-local current_time( 'mysql' ); mysql2date() formats it without a zone shift.
-$bpfn_last_date = isset( $bpfn_last_cleanup['date'] ) ? mysql2date( $bpfn_date_format, $bpfn_last_cleanup['date'] ) : '';
+// Stored as UTC in 'date_gmt' since 2.2.2; earlier versions stored site-local time in 'date'.
+if ( isset( $bpfn_last_cleanup['date_gmt'] ) ) {
+	$bpfn_last_date = bpfn_date_label( $bpfn_last_cleanup['date_gmt'] );
+} elseif ( isset( $bpfn_last_cleanup['date'] ) ) {
+	$bpfn_last_date = bpfn_date_label( get_gmt_from_date( $bpfn_last_cleanup['date'] ) );
+} else {
+	$bpfn_last_date = '';
+}
 ?>
 
 <?php if ( $bpfn_saved ) : ?>
@@ -178,7 +183,7 @@ $bpfn_last_date = isset( $bpfn_last_cleanup['date'] ) ? mysql2date( $bpfn_date_f
 					printf(
 						/* translators: %s: Next cleanup date/time. */
 						esc_html__( 'Next automatic cleanup: %s', 'buddypress-favorite-notification' ),
-						esc_html( wp_date( $bpfn_date_format, $bpfn_next_cleanup ) )
+						esc_html( bpfn_date_label( $bpfn_next_cleanup ) )
 					);
 					?>
 				</small>

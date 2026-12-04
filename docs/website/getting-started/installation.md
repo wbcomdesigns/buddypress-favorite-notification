@@ -9,7 +9,7 @@ Install BuddyPress 12.0 or later first and confirm its Activity and Notification
 3. Choose the ZIP file and click **Install Now**.
 4. Click **Activate Plugin**.
 
-You can also unzip it and upload the `buddypress-favorite-notification` folder to `wp-content/plugins/` over SFTP.
+You can also unzip it and upload the `bp-favorite-notification` folder to `wp-content/plugins/` over SFTP.
 
 The plugin has no update checker of its own. To update, upload the newer ZIP on **Plugins > Add New > Upload Plugin** and choose **Replace current with uploaded**; your settings and data are kept.
 

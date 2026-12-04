@@ -42,7 +42,7 @@ class BPFN_Favorites_Migration {
 			'bpfn_migration_status',
 			array(
 				'status'          => 'running',
-				'start_time'      => current_time( 'mysql' ),
+				'start_time'      => current_time( 'mysql', true ),
 				'users_processed' => 0,
 				'favorites_added' => 0,
 				'errors'          => array(),
@@ -162,7 +162,7 @@ class BPFN_Favorites_Migration {
 	 */
 	private function complete_migration( $status ) {
 		$status['status']   = 'completed';
-		$status['end_time'] = current_time( 'mysql' );
+		$status['end_time'] = current_time( 'mysql', true );
 		$status['message']  = self::completion_message( (int) $status['favorites_added'] );
 
 		// Save final log.
@@ -184,7 +184,7 @@ class BPFN_Favorites_Migration {
 		global $wpdb;
 
 		$log = array(
-			'start_time'      => current_time( 'mysql' ),
+			'start_time'      => current_time( 'mysql', true ),
 			'users_processed' => 0,
 			'favorites_added' => 0,
 			'errors'          => array(),
@@ -257,7 +257,7 @@ class BPFN_Favorites_Migration {
 			}
 		}
 
-		$log['end_time'] = current_time( 'mysql' );
+		$log['end_time'] = current_time( 'mysql', true );
 		$log['message']  = self::completion_message( (int) $log['favorites_added'] );
 
 		// Save migration log.

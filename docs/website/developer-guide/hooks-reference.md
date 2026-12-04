@@ -12,6 +12,7 @@ Reshape the "who liked this" line.
 | `bpfn_favorite_icons` | 2.1.0 | Filter the selectable icons: `array( slug => array( 'label', 'entity' ) )`. |
 | `bpfn_favorite_display_format` | 2.1.0 | Override the mode for one activity. Args: `$mode, $activity_id, $count, $users_data`. |
 | `bpfn_default_favorite_icon` | 2.2.1 | The icon slug used while the site owner has not chosen one. Default `thumb` on Reign, BuddyX and BuddyX Pro, otherwise `star`. Args: `$icon`. |
+| `bpfn_display_timezone` | 2.2.2 | The timezone the plugin's dates are shown in. Default: the site timezone. Return a `DateTimeZone`, for example the member's own. Args: `$timezone, $user_id`. |
 | `bpfn_favorite_icon_html` | 2.1.0 | Override the icon markup. Return an empty string for no icon. Args: `$entity, $activity_id, $count`. |
 | `bpfn_favorite_display_html` | 2.1.0 | Return a non-empty string to replace the entire display markup. Args: `$html, $activity_id, $count, $users_data`. The return value is passed through `wp_kses()` with the plugin's allow list. |
 | `bpfn_favorites_modal_per_page` | 2.1.0 | Members loaded per page in the "View all" modal. Default 20. Args: `$per_page, $activity_id`. |
