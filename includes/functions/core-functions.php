@@ -29,8 +29,7 @@ function bpfn_display_timezone( $user_id = 0 ) {
 	 * @param DateTimeZone $timezone Site timezone.
 	 * @param int          $user_id  Member the time is shown to.
 	 */
-	$timezone = apply_filters( 'bpfn_display_timezone', wp_timezone(), (int) $user_id );
-	return $timezone instanceof DateTimeZone ? $timezone : wp_timezone();
+	return apply_filters( 'bpfn_display_timezone', wp_timezone(), (int) $user_id );
 }
 
 /**
